@@ -1,0 +1,41 @@
+# Phase 1: Postgres plus a one-shot migration runner. The application services
+# (api, mcp_*, jobs) are still stubs and run from the host via `uv run`; their
+# compose definitions land in later phases and will reuse the same Dockerfile.
+#
+#   docker compose up -d postgres          # just the database
+#   docker compose run --rm migrate        # apply migrations on demand
+#   docker compose up --build              # start db + build image + migrate once
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: music
+      POSTGRES_PASSWORD: music
+      POSTGRES_DB: music_agent
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U music -d music_agent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # One-shot: waits for a healthy database, then runs `alembic upgrade head`.
+  # Idempotent — re-running when already at head is a no-op. Exits when done.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Point the app's settings at the compose network host, not localhost.
+      DATABASE_URL: postgresql+asyncpg://music:music@postgres:5432/music_agent
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+volumes:
+  pgdata:

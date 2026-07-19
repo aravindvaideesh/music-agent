@@ -1,0 +1,26 @@
+# Keep the build context small and reproducible.
+.git/
+.idea/
+.vscode/
+
+# Local virtualenvs / caches — rebuilt inside the image.
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets / local env
+.env
+*.local
+
+# Docs and build artifacts not needed to run migrations/services
+build/
+dist/
+**/*.egg-info/
+.DS_Store

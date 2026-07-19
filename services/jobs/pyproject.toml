@@ -1,0 +1,16 @@
+[project]
+name = "music-agent-jobs"
+version = "0.1.0"
+description = "Pool builder, mood tagger, nightly curation entrypoints"
+requires-python = ">=3.12"
+dependencies = [
+    "music-agent-common",
+    "apscheduler>=3.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/music_agent_jobs"]

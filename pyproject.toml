@@ -1,0 +1,84 @@
+[project]
+name = "music-agent"
+version = "0.1.0"
+description = "Agentic Apple Music queue system (monorepo root)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+# The root is a virtual workspace: it owns no importable code of its own, so it
+# must not be built/installed as a package. Real code lives in the members below.
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "services/*"]
+
+# Pin intra-repo dependencies to the local workspace copies.
+[tool.uv.sources]
+music-agent-common = { workspace = true }
+music-agent-api = { workspace = true }
+music-agent-scheduler = { workspace = true }
+music-agent-orchestrator = { workspace = true }
+music-agent-mcp-catalog = { workspace = true }
+music-agent-mcp-taste = { workspace = true }
+music-agent-mcp-rules = { workspace = true }
+music-agent-mcp-queue = { workspace = true }
+music-agent-jobs = { workspace = true }
+
+# Dev tooling installed once at the workspace root.
+[dependency-groups]
+dev = [
+    "alembic>=1.13",
+    "mypy>=1.10",
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+]
+
+# ---------------------------------------------------------------------------
+# Shared tool configuration (applies across every workspace member).
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["packages/*/src", "services/*/src", "tests", "alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# Migration files have long, generated-style column definitions; line length
+# there is noise, not a readability problem.
+"alembic/versions/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+# Discover the src-layout packages without needing them all installed.
+mypy_path = [
+    "packages/common/src",
+    "services/api/src",
+    "services/scheduler/src",
+    "services/orchestrator/src",
+    "services/mcp_catalog/src",
+    "services/mcp_taste/src",
+    "services/mcp_rules/src",
+    "services/mcp_queue/src",
+    "services/jobs/src",
+]
+
+[[tool.mypy.overrides]]
+# Alembic's generated migration modules are not import-typed.
+module = ["alembic.*"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
