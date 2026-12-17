@@ -1,0 +1,20 @@
+{
+  "rahman": {
+    "display_name": "A. R. Rahman",
+    "description": "Songs composed by A. R. Rahman across Tamil and Hindi film soundtracks",
+    "name_variants": ["A. R. Rahman", "A.R. Rahman", "AR Rahman", "Rahman"],
+    "composer_names": [
+      "a. r. rahman",
+      "a.r. rahman",
+      "ar rahman",
+      "rahman",
+      "allah rakha rahman"
+    ]
+  },
+  "ilaiyaraaja": {
+    "display_name": "Ilaiyaraaja",
+    "description": "Songs composed by Ilaiyaraaja across Tamil film soundtracks",
+    "name_variants": ["Ilaiyaraaja", "Ilayaraaja", "Ilaiyaraja", "Raaja"],
+    "composer_names": ["ilaiyaraaja", "ilayaraaja", "ilaiyaraja", "raaja"]
+  }
+}

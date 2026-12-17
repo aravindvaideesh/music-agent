@@ -9,11 +9,16 @@ See [`docs/music-agent-spec.md`](docs/music-agent-spec.md) for the full
 specification and [`docs/mcp-tool-contracts.md`](docs/mcp-tool-contracts.md) for
 the authoritative MCP tool schemas.
 
-## Status — Phase 1 (deterministic core)
+## Status — Phase 1 (deterministic core), implemented
 
-This repo is currently a scaffold: the monorepo structure, the complete Postgres
-schema, and Alembic are in place. Services are empty package stubs; there is no
-LLM or MCP code yet (that is Phase 2).
+The deterministic core is built: the Postgres schema + Alembic, the pure
+slot/filter/boost scheduler, the idempotent queue writer, the FastAPI surface
+(auth, event ingest, queue + SSE, rules, music-token), and the real Apple-catalog
+pool builder. The `orchestrator` and `mcp_*` services are still stubs — there is
+no LLM or MCP code yet (that is Phase 2).
+
+Run the API locally with `docker-compose up --build` (starts Postgres, applies
+migrations, serves the API on `:8000`).
 
 ## Getting started
 

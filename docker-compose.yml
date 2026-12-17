@@ -37,5 +37,23 @@ services:
     command: ["alembic", "upgrade", "head"]
     restart: "no"
 
+  # The FastAPI backend. Starts only after migrations have completed.
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+asyncpg://music:music@postgres:5432/music_agent
+      # Optional; only /me/music-token needs it. Set in your .env to enable.
+      MUSIC_TOKEN_FERNET_KEY: ${MUSIC_TOKEN_FERNET_KEY:-}
+    command: ["uvicorn", "music_agent_api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+
 volumes:
   pgdata:

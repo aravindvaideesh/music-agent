@@ -1,8 +1,10 @@
-"""FastAPI backend service (Phase 1 stub).
+"""FastAPI backend service.
 
-Will host auth/session endpoints, event ingest, the queue snapshot + SSE stream,
-the natural-language command endpoint, and rule visibility. No implementation
-yet — Phase 1 fills this in.
+Hosts auth/session endpoints, event ingest, the queue snapshot + SSE stream, and
+rule visibility. The natural-language ``POST /commands`` endpoint arrives in
+Phase 2 with the orchestrator.
 """
 
-__all__: list[str] = []
+from music_agent_api.app import app, create_app
+
+__all__ = ["app", "create_app"]

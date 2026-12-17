@@ -6,6 +6,13 @@ tool input/output, event ingest). They mirror the shapes in
 """
 
 from music_agent_common.models.events import Event, EventType
+from music_agent_common.models.queue import (
+    NowPlaying,
+    QueueItem,
+    QueueSnapshot,
+    QueueWriteResult,
+    RejectedTrack,
+)
 from music_agent_common.models.rules import (
     BoostSpec,
     CreatedBy,
@@ -34,6 +41,11 @@ __all__ = [
     "FilterSpec",
     "Language",
     "MoodTag",
+    "NowPlaying",
+    "QueueItem",
+    "QueueSnapshot",
+    "QueueWriteResult",
+    "RejectedTrack",
     "Rule",
     "RuleScope",
     "RuleType",

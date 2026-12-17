@@ -31,12 +31,20 @@ is not required just to build the schema.
 
 ## Build phase
 
-Currently **Phase 1 (deterministic core)**. Present: repo structure, the full
-Postgres schema (`packages/common/.../db/models.py`) + Alembic, tooling. The
-services are **empty stubs** — no scheduler/auth/event logic yet. There is
-deliberately **no LLM or MCP code**: `services/orchestrator` and `services/mcp_*`
-are placeholder packages, and `anthropic`/`fastmcp` are not dependencies. They
-arrive in Phase 2.
+**Phase 1 (deterministic core) — implemented.** Present: the full Postgres schema
++ Alembic; the pure scheduler (`services/scheduler`: `core.py` primitives +
+`engine.py` planner); the shared idempotent queue writer
+(`packages/common/.../queue_writer.py`); the FastAPI surface (`services/api`:
+auth/session, `/events` ingest, `/queue` + SSE, `/rules`, `/me/music-token`); and
+the real Apple-catalog pool builder (`services/jobs` + `common/apple`).
+
+Still **stubs**, arriving in Phase 2: `services/orchestrator` and `services/mcp_*`.
+There is deliberately **no LLM or MCP code** yet — `anthropic`/`fastmcp` are not
+dependencies.
+
+Data-access note: sessions run with **autoflush off**, so any code that writes and
+then reads back in the same request must `await session.flush()` first (see
+`queue_writer.apply_queue_write`, `scheduling.set_now_playing`).
 
 ## Invariants (do not violate)
 
